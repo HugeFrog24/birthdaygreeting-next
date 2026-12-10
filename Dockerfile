@@ -11,7 +11,7 @@ COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Install the exact pnpm version pinned in package.json's "packageManager"
 # field (node:slim no longer bundles corepack), instead of the latest pnpm.
-RUN npm install -g pnpm@11.17.0 && pnpm install --frozen-lockfile
+RUN npm install -g --allow-scripts=pnpm pnpm@12.28.0 && pnpm install --frozen-lockfile
 
 # Copy source code
 COPY . .
@@ -28,7 +28,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Create a non-root user
 RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+    useradd --uid 1001 --gid nodejs --no-create-home --shell /usr/sbin/nologin nextjs
 
 # Create app directory
 RUN mkdir -p /app/.next/static && chown -R nextjs:nodejs /app
